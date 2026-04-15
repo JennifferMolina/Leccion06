@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Actividad M2 L6</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- jQuery -->
+    <script src="js/jquery-4.0.0.min.js"></script>
+
+</head>
+
+<body>
+
+<h1>Prueba utilizando jQuery</h1>
+
+<ul id="lista">
+    <li>Elemento 1</li>
+    <li>Elemento 2</li>
+    <li>Elemento 3</li>
+</ul>
+
+<button id="toggleLista">Ocultar lista</button>
+
+<button type="button" class="btn btn-primary"
+        data-bs-toggle="tooltip"
+        data-bs-placement="top"
+        title="Este es un tooltip con Bootstrap">
+    Pasa el mouse aquí
+</button>
+
+<script>
+$(document).ready(function(){
+
+    // Cambiar el color del texto
+    $("#lista li").css("color","blue");
+
+    // Agregar cuarto elemento
+    $("#lista").append("<li>Elemento 4 agregado con jQuery</li>");
+
+    // Evento del botón ocultar/mostrar
+    $("#toggleLista").click(function(){
+
+        $("#lista").toggle();
+
+        if($("#lista").is(":visible")){
+            $("#toggleLista").text("Ocultar lista");
+        } else {
+            $("#toggleLista").text("Mostrar lista");
+        }
+
+    });
+
+});
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+  return new bootstrap.Tooltip(tooltipTriggerEl)
+})
+</script>
+
+</body>
+</html>
